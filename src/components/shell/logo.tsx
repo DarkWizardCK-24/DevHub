@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Mark: a commit graph — a main line with a branch merging back in. */
+/** Mark: a commit graph: a main line with a branch merging back in. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={cn("size-8 drop-shadow-[0_6px_10px_var(--accent-glow)]", className)} aria-hidden>

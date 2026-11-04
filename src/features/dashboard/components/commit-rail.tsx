@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * 14-day activity strip — the dashboard's signature element.
+ * 14-day activity strip, the dashboard's signature element.
  * Bar height and intensity scale with how much you did that day; today's bar
  * is outlined so you can see whether you've shipped anything yet.
  */

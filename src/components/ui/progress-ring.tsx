@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Circular progress (0–100). Used on project cards and dashboard widgets. */
+/** Circular progress (0-100). Used on project cards and dashboard widgets. */
 export function ProgressRing({ value, size = 44, stroke = 4, className }: { value: number; size?: number; stroke?: number; className?: string }) {
   const clamped = Math.max(0, Math.min(100, value));
   const radius = (size - stroke) / 2;

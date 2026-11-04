@@ -166,7 +166,7 @@ export interface LinkItem {
   updated_at: string;
 }
 
-// app/modules/credentials/router.py — note: never contains the secret
+// app/modules/credentials/router.py (never contains the secret)
 export interface Credential {
   id: string;
   project_id: string | null;
