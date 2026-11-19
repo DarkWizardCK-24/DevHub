@@ -8,6 +8,8 @@
 
 </div>
 
+<p align="center"><img src="assets/thumbnails/devhub-thumb-1-hero.png" alt="DevHub: everything you build, in one calm workspace" width="900"></p>
+
 ## Screenshots
 
 <img src="assets/screenshots/dashboard-light.png" alt="Dashboard" width="100%" />
