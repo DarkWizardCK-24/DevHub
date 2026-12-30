@@ -11,15 +11,3 @@ export function Spinner({ size = "md", className, label = "Loading" }: { size?: 
     />
   );
 }
-
-/** Full-area loader for route-level loading states. */
-export function PageLoader({ label = "Loading" }: { label?: string }) {
-  return (
-    <div className="grid min-h-[40vh] place-items-center">
-      <div className="flex flex-col items-center gap-3 text-muted">
-        <Spinner size="lg" label={label} />
-        <span className="text-sm">{label}…</span>
-      </div>
-    </div>
-  );
-}

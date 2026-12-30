@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
+import type { LabelMeta, Tone } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-
-export type Tone = "neutral" | "accent" | "iris" | "mint" | "coral" | "sky" | "amber";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-raised text-muted border-line",
@@ -20,4 +19,9 @@ export function Badge({ tone = "neutral", dot = false, children, className }: { 
       {children}
     </span>
   );
+}
+
+/** Badge for an enum value: `<MetaBadge meta={TASK_STATUS[task.status]} dot />`. */
+export function MetaBadge({ meta, ...props }: { meta: LabelMeta; dot?: boolean; className?: string }) {
+  return <Badge tone={meta.tone} {...props}>{meta.label}</Badge>;
 }

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import type { ButtonVariant } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { errorMessage } from "@/lib/api/client";
 
@@ -9,6 +10,8 @@ interface ConfirmRequest {
   title: string;
   description: string;
   confirmLabel: string;
+  /** Defaults to "danger". */
+  variant?: ButtonVariant;
   /** Toast shown when the action succeeds, e.g. "Project deleted". */
   successMessage?: string;
   action: () => Promise<unknown>;
@@ -48,6 +51,7 @@ export function useConfirm(): [(request: ConfirmRequest) => void, ReactNode] {
       title={request?.title ?? ""}
       description={request?.description ?? ""}
       confirmLabel={request?.confirmLabel ?? ""}
+      variant={request?.variant}
     />
   );
 

@@ -8,18 +8,3 @@ export function AuthHeading({ title, description }: { title: string; description
     </div>
   );
 }
-
-export function FormAlert({ tone = "error", children }: { tone?: "error" | "success"; children: ReactNode }) {
-  return (
-    <div
-      role={tone === "error" ? "alert" : "status"}
-      className={
-        tone === "error"
-          ? "rounded-[var(--radius-control)] border border-coral/30 bg-coral-soft px-3.5 py-3 text-sm text-coral"
-          : "rounded-[var(--radius-control)] border border-mint/30 bg-mint-soft px-3.5 py-3 text-sm text-mint"
-      }
-    >
-      {children}
-    </div>
-  );
-}

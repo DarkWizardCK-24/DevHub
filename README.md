@@ -62,3 +62,21 @@
 
 - **admin**: manages users, sees all projects and the audit log.
 - **user**: works only inside their own or shared projects.
+
+## Project structure
+
+```
+src/
+├── app/          Routes: page metadata, URL parameters, layouts. Each page renders one feature view.
+├── features/     One folder per area (projects, tasks, notes, vault…)
+│   └── <name>/
+│       ├── <name>-view.tsx   The screen: loads data, holds filters and dialogs
+│       ├── schema.ts         Form rules, and mapping to and from the API
+│       └── components/       The form, cards, rows and tables of this area
+├── components/   Shared UI: ui/ (buttons, fields, dialogs), shared/ (pickers, badges, query states), shell/ (navigation)
+├── hooks/        Shared behavior: loading data, saving with feedback, delete confirmation, dialogs
+├── lib/          API client, API types, labels, formatting. No UI.
+└── config/       Navigation
+```
+
+Imports point one way, `app → features → components → hooks → lib`, and ESLint enforces it.

@@ -11,8 +11,8 @@ type Query = RequestOptions["query"];
  * identical requests, and revalidates when the tab regains focus.
  * Pass `null` as the path to skip fetching (e.g. until an id is known).
  */
-export function useApi<T>(path: string | null, query?: Query, config?: SWRConfiguration<T>) {
-  return useSWR<T>(path ? [path, query ?? {}] : null, ([p, q]: [string, Query]) => api.get<T>(p, q), {
+export function useApi<T>(path: string | null, query?: Query, config?: SWRConfiguration<T, Error>) {
+  return useSWR<T, Error>(path ? [path, query ?? {}] : null, ([p, q]: [string, Query]) => api.get<T>(p, q), {
     keepPreviousData: true,
     ...config,
   });

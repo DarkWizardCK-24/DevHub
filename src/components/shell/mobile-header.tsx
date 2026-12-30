@@ -7,7 +7,7 @@ import { useProfile } from "@/lib/auth/profile-context";
 import { displayName } from "@/lib/auth/types";
 import { AccountSheet } from "./account-sheet";
 import { LogoMark } from "./logo";
-import { UserAvatar } from "./user-avatar";
+import { UserAvatar } from "@/components/shared/user-avatar";
 
 /** Compact mobile app bar; the large page title lives in each page's PageHeader. */
 export function MobileHeader() {

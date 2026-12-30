@@ -2,8 +2,9 @@
 
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
@@ -28,26 +29,38 @@ export function Modal({
   children: ReactNode;
   className?: string;
 }) {
+  const hydrated = useHydrated();
   const isDesktop = useIsDesktop();
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Effect events keep the effect below tied to `open` alone. Otherwise a parent
+  // re-render (new `onClose`) would re-run it and pull focus out of the field being typed in.
+  const close = useEffectEvent(onClose);
+  const focusPanel = useEffectEvent(() => {
+    const panel = panelRef.current;
+    // Desktop keeps an autofocused field; on phones that would pop up the keyboard.
+    if (isDesktop && panel?.contains(document.activeElement)) return;
+    panel?.focus();
+  });
 
   useEffect(() => {
     if (!open) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    // Focus the panel so keyboard and screen-reader users land inside it.
-    requestAnimationFrame(() => panelRef.current?.focus());
+    // Keyboard and screen-reader users must land inside the dialog.
+    requestAnimationFrame(() => focusPanel());
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
       previouslyFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
-  if (typeof document === "undefined") return null;
+  // The server can't render a portal, so a dialog that starts open (?new=1) waits for hydration.
+  if (!hydrated) return null;
 
   return createPortal(
     <AnimatePresence>

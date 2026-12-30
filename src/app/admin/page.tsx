@@ -4,7 +4,7 @@ import { FolderKanban, HardDrive, ListChecks, Package, ScrollText, ShieldCheck, 
 import { PageHeader } from "@/components/shell/page-header";
 import { buttonStyles } from "@/components/ui/button";
 import { StatCard } from "@/features/admin/components/stat-card";
-import type { SystemStats } from "@/features/admin/types";
+import type { SystemStats } from "@/lib/types";
 import { serverApi } from "@/lib/api/server";
 import { formatBytes } from "@/lib/utils";
 

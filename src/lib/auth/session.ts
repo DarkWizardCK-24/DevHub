@@ -42,9 +42,3 @@ export const requireProfile = cache(async (): Promise<Profile> => {
   if ("error" in result) throw result.error; // 403 (deactivated), 503, network → nearest error boundary
   return result.profile;
 });
-
-export async function requireAdmin(): Promise<Profile> {
-  const profile = await requireProfile();
-  if (profile.role !== "admin") redirect("/dashboard");
-  return profile;
-}

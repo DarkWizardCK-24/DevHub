@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { createClient } from "@/lib/supabase/client";
 import { resetPasswordSchema, type ResetPasswordValues } from "../schemas";
-import { FormAlert } from "./auth-heading";
+import { FormAlert } from "./form-alert";
 
 /**
  * Reached from the reset email: /auth/callback has already exchanged the

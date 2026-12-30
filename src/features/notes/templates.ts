@@ -1,5 +1,12 @@
 /** Starter documents for the common per-project docs. */
-export const NOTE_TEMPLATES: { id: string; title: string; folder: string; content: string }[] = [
+export interface NoteTemplate {
+  id: string;
+  title: string;
+  folder: string;
+  content: string;
+}
+
+export const NOTE_TEMPLATES: NoteTemplate[] = [
   { id: "blank", title: "", folder: "", content: "" },
   {
     id: "architecture",

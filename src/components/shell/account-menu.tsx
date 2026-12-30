@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { LogOut, Settings, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { useDismiss } from "@/hooks/use-dismiss";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useProfile } from "@/lib/auth/profile-context";
 import { displayName } from "@/lib/auth/types";
-import { UserAvatar } from "./user-avatar";
+import { UserAvatar } from "@/components/shared/user-avatar";
 
 /** Desktop avatar dropdown: identity, settings, admin (if allowed), sign out. */
 export function AccountMenu() {
@@ -18,17 +19,7 @@ export function AccountMenu() {
   const ref = useRef<HTMLDivElement>(null);
   const name = displayName(profile);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (event: PointerEvent) => !ref.current?.contains(event.target as Node) && setOpen(false);
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  useDismiss(ref, open, () => setOpen(false));
 
   const itemClass = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-surface-2 transition-colors";
 
