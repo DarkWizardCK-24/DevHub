@@ -9,7 +9,7 @@ import { useTheme } from "@/components/theme/use-theme";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useProfile } from "@/lib/auth/profile-context";
 import { displayName } from "@/lib/auth/types";
-import { UserAvatar } from "./user-avatar";
+import { UserAvatar } from "@/components/shared/user-avatar";
 
 /** Mobile account sheet, styled like an iOS settings group. */
 export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

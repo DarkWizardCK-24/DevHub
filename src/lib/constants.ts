@@ -1,4 +1,3 @@
-import type { Tone } from "@/components/ui/badge";
 import type {
   BuildStatus,
   CredentialType,
@@ -12,10 +11,13 @@ import type {
   TaskStatus,
 } from "./types";
 
-/** Display labels and badge tones for every enum the API uses. */
-type Meta = { label: string; tone: Tone };
+/** Color families shared by badges, icons and charts. */
+export type Tone = "neutral" | "accent" | "iris" | "mint" | "coral" | "sky" | "amber";
 
-export const PROJECT_STATUS: Record<ProjectStatus, Meta> = {
+/** Display labels and badge tones for every enum the API uses. */
+export type LabelMeta = { label: string; tone: Tone };
+
+export const PROJECT_STATUS: Record<ProjectStatus, LabelMeta> = {
   planning: { label: "Planning", tone: "iris" },
   in_progress: { label: "In progress", tone: "accent" },
   on_hold: { label: "On hold", tone: "neutral" },
@@ -23,14 +25,14 @@ export const PROJECT_STATUS: Record<ProjectStatus, Meta> = {
   archived: { label: "Archived", tone: "neutral" },
 };
 
-export const PRIORITY: Record<Priority, Meta> = {
+export const PRIORITY: Record<Priority, LabelMeta> = {
   low: { label: "Low", tone: "neutral" },
   medium: { label: "Medium", tone: "sky" },
   high: { label: "High", tone: "amber" },
   urgent: { label: "Urgent", tone: "coral" },
 };
 
-export const TASK_STATUS: Record<TaskStatus, Meta> = {
+export const TASK_STATUS: Record<TaskStatus, LabelMeta> = {
   backlog: { label: "Backlog", tone: "neutral" },
   todo: { label: "Todo", tone: "sky" },
   in_progress: { label: "In progress", tone: "accent" },
@@ -85,7 +87,7 @@ export const CREDENTIAL_TYPE: Record<CredentialType, string> = {
   other: "Other",
 };
 
-export const ENVIRONMENT: Record<Environment, Meta> = {
+export const ENVIRONMENT: Record<Environment, LabelMeta> = {
   development: { label: "Development", tone: "sky" },
   staging: { label: "Staging", tone: "iris" },
   production: { label: "Production", tone: "coral" },
@@ -102,7 +104,7 @@ export const PLATFORM: Record<Platform, string> = {
   other: "Other",
 };
 
-export const BUILD_STATUS: Record<BuildStatus, Meta> = {
+export const BUILD_STATUS: Record<BuildStatus, LabelMeta> = {
   building: { label: "Building", tone: "sky" },
   successful: { label: "Successful", tone: "mint" },
   failed: { label: "Failed", tone: "coral" },
@@ -111,8 +113,12 @@ export const BUILD_STATUS: Record<BuildStatus, Meta> = {
 
 export const PROJECT_COLORS = ["#4F6BFF", "#FFAA33", "#3CCB9A", "#F25F5C", "#8B8FFF", "#5CB2F0", "#E86FD6", "#9AA3B8"];
 
+/** The record's keys as a non-empty tuple, for `z.enum(...)`. */
+export const keysOf = <K extends string>(record: Record<K, unknown>) => Object.keys(record) as [K, ...K[]];
+
+/** The record as options for a select or filter. */
 export const options = <K extends string>(record: Record<K, string | { label: string }>) =>
-  (Object.keys(record) as K[]).map((value) => {
+  keysOf(record).map((value) => {
     const entry = record[value];
     return { value, label: typeof entry === "string" ? entry : entry.label };
   });

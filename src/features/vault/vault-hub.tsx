@@ -1,12 +1,13 @@
 "use client";
 
-import { KeyRound, ShieldCheck, UsersRound } from "lucide-react";
+import { KeyRound, ShieldCheck, UsersRound, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { PageHeader } from "@/components/shell/page-header";
 import { cn } from "@/lib/utils";
-import { VaultView, type VaultKind } from "./vault-view";
+import type { VaultKind } from "./kinds";
+import { VaultView } from "./vault-view";
 
-const TABS: { kind: VaultKind; label: string; icon: typeof KeyRound; blurb: string }[] = [
+const TABS: { kind: VaultKind; label: string; icon: LucideIcon; blurb: string }[] = [
   { kind: "accounts", label: "Credential vault", icon: UsersRound, blurb: "Logins by account: name, role, email and password." },
   { kind: "env", label: "Env vault", icon: KeyRound, blurb: "API keys, variables and connection strings." },
 ];
@@ -51,7 +52,7 @@ export function VaultHub({ projectId, openNew = false, initialKind = "accounts" 
           );
         })}
       </div>
-      <VaultView key={kind} kind={kind} projectId={projectId} openNew={openNew && kind === initialKind} hideHeader />
+      <VaultView key={kind} kind={kind} projectId={projectId} openNew={openNew && kind === initialKind} />
     </>
   );
 }

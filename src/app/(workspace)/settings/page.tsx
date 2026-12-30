@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shell/page-header";
-import { AccountCard, AppearanceCard } from "@/features/settings/components/preferences";
+import { AccountCard } from "@/features/settings/components/account-card";
+import { AppearanceCard } from "@/features/settings/components/appearance-card";
 import { ProfileForm } from "@/features/settings/components/profile-form";
 
 export const metadata: Metadata = { title: "Settings" };

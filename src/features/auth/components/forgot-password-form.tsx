@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { createClient } from "@/lib/supabase/client";
 import { forgotPasswordSchema, type ForgotPasswordValues } from "../schemas";
-import { FormAlert } from "./auth-heading";
+import { FormAlert } from "./form-alert";
 
 export function ForgotPasswordForm() {
   const [sent, setSent] = useState(false);

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DashboardView } from "@/features/dashboard/components/dashboard-view";
+import { DashboardView } from "@/features/dashboard/dashboard-view";
 import { requireProfile } from "@/lib/auth/session";
 import { displayName } from "@/lib/auth/types";
 

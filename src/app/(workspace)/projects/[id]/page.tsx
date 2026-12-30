@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectDetailView } from "@/features/projects/project-detail";
+import { ProjectDetailView } from "@/features/projects/project-detail-view";
 import { isProjectTab } from "@/features/projects/project-tabs";
 
 export const metadata: Metadata = { title: "Project" };

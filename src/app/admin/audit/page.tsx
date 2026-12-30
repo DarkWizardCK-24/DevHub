@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shell/page-header";
-import { AuditLog } from "@/features/admin/components/audit-log";
+import { AuditLog } from "@/features/admin/audit/audit-log";
 
 export const metadata: Metadata = { title: "Audit log · Admin" };
 

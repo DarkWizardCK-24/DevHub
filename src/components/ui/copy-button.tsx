@@ -16,11 +16,12 @@ export async function copyToClipboard(text: string, what = "Copied") {
   }
 }
 
-export function CopyButton({ text, label = "Copy", className, toastLabel }: { text: string | (() => Promise<string> | string); label?: string; className?: string; toastLabel?: string }) {
+export function CopyButton({ text, label = "Copy", className, toastLabel }: { text: string | (() => Promise<string | null>); label?: string; className?: string; toastLabel?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function onClick() {
     const value = typeof text === "function" ? await text() : text;
+    if (value === null) return; // nothing to copy; the caller already said why
     if (await copyToClipboard(value, toastLabel ?? "Copied to clipboard")) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);

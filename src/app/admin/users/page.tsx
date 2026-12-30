@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shell/page-header";
-import { UsersManager } from "@/features/admin/components/users-manager";
+import { UsersManager } from "@/features/admin/users-manager";
 
 export const metadata: Metadata = { title: "Users · Admin" };
 
